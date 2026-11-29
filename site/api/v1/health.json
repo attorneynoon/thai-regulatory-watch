@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-11-29T02:08:43Z",
+  "generated_at": "2026-11-29T10:30:25Z",
   "records": [
+    {
+      "event_id": "health-f7923652e88612af1cf41cf7e24a6da9",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-11-29T10:30:25Z",
+      "official_url": "https://www.thaibma.or.th/EN/Rule/Hearing.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "thaibma",
+      "source_id": "thaibma-listing-02",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-e544a1978851a9b7f62a68602e506128",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-11-29T10:30:25Z",
+      "official_url": "https://www.thaibma.or.th/EN/Rule/Rules.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "thaibma",
+      "source_id": "thaibma-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-416ff725ed71cc13247cc0120e7deaa4",
+      "message": null,
+      "observed_at": "2026-11-29T10:30:25Z",
+      "official_url": "https://www.admincourt.go.th/public-relations/public-relations-news",
+      "previous_status": "blocked",
+      "regulator_id": "administrative-court",
+      "source_id": "administrative-court-watch",
+      "status": "healthy"
+    },
     {
       "event_id": "health-b3bd070fca09322e92860b23972e59ad",
       "message": null,
