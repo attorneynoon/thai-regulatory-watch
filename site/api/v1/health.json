@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-11-28T20:58:20Z",
+  "generated_at": "2026-11-29T02:08:43Z",
   "records": [
+    {
+      "event_id": "health-b3bd070fca09322e92860b23972e59ad",
+      "message": null,
+      "observed_at": "2026-11-29T02:08:43Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "failed",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-6fb3bc0277eb9ff44f83fa6ceab93b3e",
+      "message": null,
+      "observed_at": "2026-11-29T02:08:43Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "degraded",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-4d36888a7280507e9ff8420b00624ab0",
+      "message": null,
+      "observed_at": "2026-11-29T02:08:43Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-d3b70e152d5b250714ad970a58e76acb",
       "message": "Access unavailable: HTTP 403",
