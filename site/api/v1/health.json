@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-11-30T01:58:03Z",
+  "generated_at": "2026-11-30T11:42:27Z",
   "records": [
+    {
+      "event_id": "health-74905fa5b978552e0f0f5b1264e75b4e",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-11-30T11:42:27Z",
+      "official_url": "https://webnew.ipthailand.go.th/wp-json/wp/v2/news?per_page=20&orderby=date&order=desc&_fields=id,date,modified,link,title",
+      "previous_status": "healthy",
+      "regulator_id": "dip",
+      "source_id": "dip-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-e6b0701b408e7b2067bcb3d8e24fdfdd",
       "message": "Access unavailable: HTTP 403",
