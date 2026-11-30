@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-11-29T19:18:25Z",
+  "generated_at": "2026-11-30T01:58:03Z",
   "records": [
+    {
+      "event_id": "health-e6b0701b408e7b2067bcb3d8e24fdfdd",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-11-30T01:58:03Z",
+      "official_url": "https://www.thaibma.or.th/EN/Rule/Hearing.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "thaibma",
+      "source_id": "thaibma-listing-02",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-652da93ea22c65b88b5f917b9a474797",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-11-30T01:58:03Z",
+      "official_url": "https://www.thaibma.or.th/EN/Rule/Rules.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "thaibma",
+      "source_id": "thaibma-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-48cf317bd1e988a53e08eafd9d0d634a",
+      "message": null,
+      "observed_at": "2026-11-30T01:58:03Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-e7e80b341b788ae2879ddcdab74ff34b",
       "message": "HTTPSConnectionPool(host='www.etda.or.th', port=443): Read timed out. (read timeout=20)",
