@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-11-30T11:42:27Z",
+  "generated_at": "2026-12-01T02:17:18Z",
   "records": [
+    {
+      "event_id": "health-4078b9effec202da41193e5ecc404726",
+      "message": "Suspicious empty/undersized parse; previous inventory retained",
+      "observed_at": "2026-12-01T02:17:18Z",
+      "official_url": "https://www.coj.go.th/th/newsmanagement/page/getarticles?id=1&pageIndex=1&isWidget=Y&ArticlePerPage=6&ArticleSortType=created&ArticleSortDirection=desc&ArticleAmountColumn=3&ArticleShowImage=Y&ArticleShowTitle=Y&ArticleShowIntroText=N",
+      "previous_status": "healthy",
+      "regulator_id": "courts",
+      "source_id": "courts-watch",
+      "status": "failed"
+    },
     {
       "event_id": "health-74905fa5b978552e0f0f5b1264e75b4e",
       "message": "Access unavailable: HTTP 403",
