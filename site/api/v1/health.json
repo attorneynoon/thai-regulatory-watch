@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-01T02:17:18Z",
+  "generated_at": "2026-12-01T19:34:11Z",
   "records": [
+    {
+      "event_id": "health-47e91900ccd3c97fa036e5b70f3da7a6",
+      "message": null,
+      "observed_at": "2026-12-01T19:34:11Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "failed",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-2eb8946669d56faa573b904c5e1f1b10",
+      "message": null,
+      "observed_at": "2026-12-01T19:34:11Z",
+      "official_url": "https://www.coj.go.th/th/newsmanagement/page/getarticles?id=1&pageIndex=1&isWidget=Y&ArticlePerPage=6&ArticleSortType=created&ArticleSortDirection=desc&ArticleAmountColumn=3&ArticleShowImage=Y&ArticleShowTitle=Y&ArticleShowIntroText=N",
+      "previous_status": "failed",
+      "regulator_id": "courts",
+      "source_id": "courts-watch",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-19eb10984f3e81e72a1ae1281dbc0df3",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-01T19:34:11Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-4078b9effec202da41193e5ecc404726",
       "message": "Suspicious empty/undersized parse; previous inventory retained",
