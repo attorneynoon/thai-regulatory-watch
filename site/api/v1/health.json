@@ -1,6 +1,66 @@
 {
-  "generated_at": "2026-12-04T09:45:07Z",
+  "generated_at": "2026-12-04T19:10:30Z",
   "records": [
+    {
+      "event_id": "health-ecdefacc0e23674d376163737e3348fa",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='pr.tisi.go.th', port=443) at 0x7f9c41adfe60>, 'Con",
+      "observed_at": "2026-12-04T19:10:30Z",
+      "official_url": "https://pr.tisi.go.th/category/ข่าวประชาสัมพันธ์/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-04",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-cde6a81230a4e53098672d96a9f550f7",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='pr.tisi.go.th', port=443) at 0x7f9c417e5f40>, 'Con",
+      "observed_at": "2026-12-04T19:10:30Z",
+      "official_url": "https://pr.tisi.go.th/feed/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-06",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-764b44dfcbf14003c54e1f64cf627aa7",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='pr.tisi.go.th', port=443) at 0x7f9c417e5d00>, 'Con",
+      "observed_at": "2026-12-04T19:10:30Z",
+      "official_url": "https://pr.tisi.go.th/category/เอกสารเผยแพร่/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-05",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-585711fa8863699b900681e94ba134d7",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='tcps.tisi.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='tcps.tisi.go.th', port=443) at 0x7f9c41adcb00>, ",
+      "observed_at": "2026-12-04T19:10:30Z",
+      "official_url": "https://tcps.tisi.go.th/public/StandardList.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-03",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-51b62873b4a1b21a9f1e9c780f798baa",
+      "message": null,
+      "observed_at": "2026-12-04T19:10:30Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "failed",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-125fa6a7d063e8180b1d6af940782f58",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-04T19:10:30Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-96edd14116928a2a8b728f2e19f0e6ff",
       "message": null,
