@@ -1,5 +1,11 @@
 # Work record
 
+## 2026-12-05 — retire obsolete TCCT legacy routes
+
+Owner confirmed that the old TCCT website sources are no longer used and authorized their removal plus a fresh run check. The active registry now contains only TCCT sources using the rebuilt-site `tcct-api` contract. Seven obsolete runtime scopes were removed: `tcct-announcements`, `tcct-listing-01`, `tcct-listing-06`, `tcct-listing-07`, `tcct-orders`, `tcct-official-complaints-prosecution`, and `tcct-official-rules-guidelines`. Historical observations and health events are retained as immutable audit history and are no longer active coverage. The legacy TCCT repair entries were also removed; a registry regression test now requires every configured TCCT source to be an explicitly mapped `tcct-api` scope and rejects any restored `/view/1/` runtime route.
+
+PR #23 validation run 47502695619 passed the full unit suite, registry validation, build/check and deterministic rebuild. Its read-only live TCCT API qualification also completed successfully with protected files unchanged: `verdict` 137 records/12 pages; `verdict-mergers` 174/15; `draft-principles-hearing` 2/1; `tcct-draft-laws-hearing` 25/3; `giveaway-news-2569` 21/2; `activity-news-2569` 90/8; all-year `giveaway-news` 138/12; and all-year `activity-news` 426/36. All eight distinct live scopes reported healthy and complete for current API listing traversal. These results establish current GitHub-runner transport and pagination success, not publisher archive completeness or assessed legal effect.
+
 ## 2026-09-20 — dependency and commit-identity privacy remediation
 
 Owner authorized the security upgrade and privacy cleanup. Requests is upgraded from 2.32.5 to 2.33.0, which contains the upstream fix for CVE-2026-25645 / GHSA-gc5v-m9x4-r6x2. The project and every GitHub workflow also upgrade pip to 26.2.1 before installing the pinned runtime requirements, clearing the environment-tooling advisories found by the broad OSV check. Repository guidance now requires GitHub-provided noreply commit addresses, and the maintainer checkout is configured locally to follow that rule for future commits. No credential, token, private key or password was found in the tracked tree or generated public artifacts during the preceding audit.
