@@ -1,6 +1,66 @@
 {
-  "generated_at": "2026-12-04T19:10:30Z",
+  "generated_at": "2026-12-05T01:52:24Z",
   "records": [
+    {
+      "event_id": "health-a65ddbb6bdc348fb122941b0b72f03f3",
+      "message": null,
+      "observed_at": "2026-12-05T01:52:24Z",
+      "official_url": "https://tcps.tisi.go.th/public/StandardList.aspx",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-03",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-90a8ba003cdcdab6d75fd4274b1e5651",
+      "message": null,
+      "observed_at": "2026-12-05T01:52:24Z",
+      "official_url": "https://pr.tisi.go.th/feed/",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-06",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-3c83ea0b4b753a8d0a01a87b0ffbc1db",
+      "message": null,
+      "observed_at": "2026-12-05T01:52:24Z",
+      "official_url": "https://pr.tisi.go.th/category/ข่าวประชาสัมพันธ์/",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-04",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-2b8e5b862decf4700868fe84c1a4ab8f",
+      "message": null,
+      "observed_at": "2026-12-05T01:52:24Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-217d5fddea3794f17fd5863b7b9f5154",
+      "message": null,
+      "observed_at": "2026-12-05T01:52:24Z",
+      "official_url": "https://pr.tisi.go.th/category/เอกสารเผยแพร่/",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-05",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-1fcf926e5b003c3cb4dda53275bba913",
+      "message": "HTTPSConnectionPool(host='www.etda.or.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-05T01:52:24Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "failed"
+    },
     {
       "event_id": "health-ecdefacc0e23674d376163737e3348fa",
       "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='pr.tisi.go.th', port=443) at 0x7f9c41adfe60>, 'Con",
