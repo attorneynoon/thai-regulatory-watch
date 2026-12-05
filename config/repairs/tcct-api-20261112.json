@@ -1,6 +1,6 @@
 {
   "contract_version": "tcct-api-2026-11-12",
-  "activation": "candidate_contract_not_loaded_by_runtime",
+  "activation": "production_runtime_active",
   "endpoint": "https://www.tcct.or.th/api/proxy/contents/now",
   "method": "POST",
   "content_type": "application/json",
@@ -65,8 +65,8 @@
   ],
   "limitations": [
     "Counts are captured observations, not fixed future assertions.",
-    "This candidate file does not enable sources.",
-    "Verify actual transport and article URL mapping before live integration.",
+    "Runtime sources use this qualified API contract; this evidence file does not itself control enablement.",
+    "Production transport is live-verified; individual article URL mapping remains intentionally unverified except where separately observed.",
     "Preserve archive scope, historical IDs/events, and source-specific migration baseline."
   ]
 }
