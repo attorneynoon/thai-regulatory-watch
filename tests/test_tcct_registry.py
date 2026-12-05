@@ -63,14 +63,13 @@ class TcctRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'complete-page-set'):
             parse_document(SOURCE, b'{}', SOURCE['url'])
 
-    def test_migration_preserves_old_ids_parent_archives_and_exact_new_scopes(self):
+    def test_registry_contains_only_api_tcct_scopes_and_exact_mappings(self):
         from regwatch.tcct_api import LISTING_URLS, parse_page
         from regwatch.tcct_collector import candidate
-        sources = {source['id']: source for source in load_registry(ROOT / 'config/sources.yml')}
-        prior_ids = {'tcct-announcements', 'tcct-orders', 'tcct-unfair', 'tcct-merger',
-                     'tcct-official-complaints-prosecution', 'tcct-official-rules-guidelines',
-                     *('tcct-listing-0' + str(n) for n in range(1, 8))}
-        self.assertTrue(prior_ids <= sources.keys())
+        all_sources = load_registry(ROOT / 'config/sources.yml')
+        sources = {source['id']: source for source in all_sources}
+        tcct_ids = {source['id'] for source in all_sources if source['regulator_id'] == 'tcct'}
+        self.assertEqual(tcct_ids, set(MAPPINGS))
         for ident, key in MAPPINGS.items():
             with self.subTest(source=ident):
                 source = sources[ident]
@@ -78,6 +77,7 @@ class TcctRegistryTests(unittest.TestCase):
                 self.assertEqual(source['tcct_category_key'], key)
                 self.assertEqual(source['url'], LISTING_URLS[key])
                 self.assertEqual(source['validation_status'], 'candidate')
+                self.assertNotIn('/view/1/', source['url'])
                 body = (ROOT / source['fixture']).read_bytes()
                 page = parse_page(body, key, 1)
                 rows = [candidate(source, record, 'a' * 64) for record in page['records']]
@@ -86,8 +86,7 @@ class TcctRegistryTests(unittest.TestCase):
                 self.assertTrue(all(row['published_at'] is None for row in rows))
                 self.assertTrue(all(row['source_metadata']['detail_url'] is None for row in rows))
                 self.assertNotIn(b'"owner"', body)
-        for ident in prior_ids - MAPPINGS.keys():
-            self.assertNotEqual(sources[ident]['mode'], 'tcct-api')
+
 
 
 if __name__ == '__main__':
