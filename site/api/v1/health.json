@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-05T01:52:24Z",
+  "generated_at": "2026-12-05T10:48:08Z",
   "records": [
+    {
+      "event_id": "health-be65c4958b70804d1621340c2781be46",
+      "message": null,
+      "observed_at": "2026-12-05T10:48:08Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "failed",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-67844f67591e9ed61b0b78e695c89a61",
+      "message": "Attachment checks: Document is not a PDF",
+      "observed_at": "2026-12-05T10:48:08Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "healthy",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "degraded"
+    },
     {
       "event_id": "health-a65ddbb6bdc348fb122941b0b72f03f3",
       "message": null,
