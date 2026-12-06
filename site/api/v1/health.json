@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-12-06T01:44:33Z",
+  "generated_at": "2026-12-06T10:28:39Z",
   "records": [
+    {
+      "event_id": "health-f81329f517b9f18e653bff082016e630",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='tcps.tisi.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='tcps.tisi.go.th', port=443) at 0x7f969721b890>, ",
+      "observed_at": "2026-12-06T10:28:39Z",
+      "official_url": "https://tcps.tisi.go.th/public/StandardList.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-03",
+      "status": "blocked"
+    },
     {
       "event_id": "health-82b84ff0278228fabf9fe4416461c58f",
       "message": "HTTPSConnectionPool(host='www.etda.or.th', port=443): Read timed out. (read timeout=20)",
