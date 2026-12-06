@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-05T19:19:12Z",
+  "generated_at": "2026-12-06T01:44:33Z",
   "records": [
+    {
+      "event_id": "health-82b84ff0278228fabf9fe4416461c58f",
+      "message": "HTTPSConnectionPool(host='www.etda.or.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-06T01:44:33Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-72062d90f4e825b30dbf4429f48074c9",
+      "message": null,
+      "observed_at": "2026-12-06T01:44:33Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-b550f7da0d24643af450f2bbedf2b6bf",
       "message": "Access unavailable: HTTP 403",
