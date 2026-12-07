@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-07T01:54:40Z",
+  "generated_at": "2026-12-07T11:40:10Z",
   "records": [
+    {
+      "event_id": "health-c03dee729253542439c928ef504d2a7c",
+      "message": "Attachment checks: HTTP 404",
+      "observed_at": "2026-12-07T11:40:10Z",
+      "official_url": "https://www.tcct.or.th/category/giveaway-news",
+      "previous_status": "healthy",
+      "regulator_id": "tcct",
+      "source_id": "tcct-listing-03",
+      "status": "degraded"
+    },
+    {
+      "event_id": "health-82a052e2c9d5dde580b62fcfefd63b51",
+      "message": "HTTPSConnectionPool(host='www.ocpb.go.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-07T11:40:10Z",
+      "official_url": "https://www.ocpb.go.th/index.php?filename=index",
+      "previous_status": "healthy",
+      "regulator_id": "ocpb",
+      "source_id": "ocpb-home",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-63461fa1dae0b6abcd06816e87bf5b76",
+      "message": "Response ended prematurely",
+      "observed_at": "2026-12-07T11:40:10Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "failed"
+    },
     {
       "event_id": "health-e3dc5f20cf6dc1aee39fa44672adaf72",
       "message": null,
