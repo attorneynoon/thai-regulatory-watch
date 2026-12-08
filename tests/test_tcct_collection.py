@@ -244,6 +244,58 @@ class TcctCollectionTests(unittest.TestCase):
         self.assertEqual(status['last_success_at'], LATER)
         self.assertEqual(len(state['items']), 2)
 
+    def test_legacy_migration_route_preserves_failure_identity_and_budget(self):
+        from regwatch.tcct_collector import _check_assets
+        from regwatch.engine import item_identity
+        legacy_url = 'https://www.tcct.or.th/assets/portals/1/files/retired.pdf'
+        cms_url = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        pdf = b'%PDF-1.4 synthetic migration'
+        expected = digest(pdf)
+        legacy = {'url': legacy_url, 'document_url': legacy_url, 'title': 'Legacy',
+                  'attachment_sha256': expected, 'asset': {'last_error': 'HTTP 404'}}
+        cms = {'url': cms_url, 'document_url': cms_url, 'title': 'CMS',
+               'tcct_record_id': str(UUID(int=1)), 'attachment_sha256': expected,
+               'asset': {'last_check_at': LATER, 'last_error': None}}
+        for response, expected_status in ((pdf, 'byte-match'), (b'%PDF-1.4 different', 'failed'),
+                                          (b'<html>blocked</html>', 'failed')):
+            with self.subTest(expected_status=expected_status, response=response):
+                state = empty_state()
+                source = {**SOURCE, 'asset_budget': 1}
+                apply_observations(state, source, [legacy, cms], NOW)
+                before = deepcopy(state)
+                transport = ApiTransport({}, asset=response)
+                extras, errors, due, checked = _check_assets(state, source, [deepcopy(cms)], LATER, transport)
+                self.assertEqual((due, checked), (1, 1))
+                self.assertEqual([url for url, _ in transport.calls], [cms_url])
+                self.assertEqual(transport.calls[0][1]['headers'], {})
+                ident, row, old = extras[0]
+                self.assertEqual(ident, item_identity(source, legacy))
+                self.assertEqual(row['document_url'], legacy_url)
+                self.assertEqual(row['asset']['last_error'], 'HTTP 404')
+                self.assertEqual(row['asset']['migration_attempt']['status'], expected_status)
+                self.assertEqual(state, before)
+                apply_observations(state, source, [row], LATER, mark_healthy=False)
+                self.assertEqual(state['events'], before['events'])
+                second = ApiTransport({})
+                _, _, due, checked = _check_assets(state, source, [deepcopy(cms)], LATER, second)
+                self.assertEqual((due, checked), (1, 0))
+                self.assertEqual(second.calls, [])
+                validate_state(state)
+
+    def test_legacy_migration_without_unique_current_candidate_holds_backlog(self):
+        from regwatch.tcct_collector import _check_assets
+        legacy_url = 'https://www.tcct.or.th/assets/portals/1/files/retired.pdf'
+        legacy = {'url': legacy_url, 'document_url': legacy_url, 'title': 'Legacy',
+                  'asset': {'last_error': 'HTTP 404'}}
+        state = empty_state()
+        source = {**SOURCE, 'asset_budget': 1}
+        apply_observations(state, source, [legacy], NOW)
+        transport = ApiTransport({})
+        extras, errors, due, checked = _check_assets(state, source, [], LATER, transport)
+        self.assertEqual((due, checked), (1, 0))
+        self.assertEqual(extras, [])
+        self.assertEqual(transport.calls, [])
+
     def test_changed_primary_url_outside_budget_drops_old_asset_and_is_due_same_day(self):
         state = empty_state()
         payloads = api_pages(1, files=True)

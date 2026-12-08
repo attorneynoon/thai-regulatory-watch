@@ -1,5 +1,7 @@
 """Complete TCCT API listings, applied atomically without resetting old history."""
 from copy import deepcopy
+import re
+from urllib.parse import urlsplit
 
 from .engine import apply_observations, item_identity, set_health, source_state
 from .models import digest
@@ -33,6 +35,37 @@ def candidate(source, record, response_hash):
     return row
 
 
+def _legacy_404(observation):
+    """Known retired carrier only; preserve failure and original URL."""
+    url = urlsplit(observation.get('document_url') or '')
+    return (url.scheme == 'https' and url.netloc == 'www.tcct.or.th'
+            and url.path.startswith('/assets/portals/1/files/')
+            and 'HTTP 404' in (observation.get('asset', {}).get('last_error') or ''))
+
+
+def _migration_candidate(old, current, observations, source):
+    """Only current listing members with a prior same-URL, same-scope digest."""
+    expected = old.get('attachment_sha256') or ''
+    if not re.fullmatch(r'[0-9a-f]{64}', expected):
+        return None
+    candidates = set()
+    for ident, row in current.items():
+        prior = observations.get(ident, {})
+        target = row.get('document_url') or ''
+        u = urlsplit(target)
+        asset = prior.get('asset', {})
+        if (prior.get('source_id') == source['id']
+                and prior.get('document_url') == target
+                and prior.get('attachment_sha256') == expected
+                and asset.get('last_check_at') and not asset.get('last_error')
+                and u.scheme == 'https' and u.netloc == 'api.tcct.or.th'
+                and 'api.tcct.or.th' in source['allowed_hosts']
+                and re.fullmatch(r'/upload/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', u.path)
+                and not u.query and not u.fragment):
+            candidates.add(target)
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
+
 def _check_assets(state, source, rows, now, transport):
     """Budgeted primary-PDF checks include retained records absent from a scan."""
     from .collector import age_days
@@ -45,17 +78,48 @@ def _check_assets(state, source, rows, now, transport):
         if old.get('document_url') and ident not in assets:
             assets[ident] = {key: deepcopy(old[key]) for key in fields if key in old}
             assets[ident]['url'] = old['canonical_url']
-    due = []
+    due, held = [], 0
     for ident, row in assets.items():
         old = observations.get(ident, {})
         asset = old.get('asset', {}) if old.get('document_url') == row.get('document_url') else {}
-        if row.get('document_url') and age_days(asset.get('last_check_at'), now) >= 1:
-            due.append((asset.get('last_attempt_at') or '', ident, row, old, asset))
+        if ident not in current and _legacy_404(old):
+            # Do not keep probing a retired URL. One bounded candidate attempt
+            # per distinct target+digest; failures remain visible in health.
+            target = _migration_candidate(old, current, observations, source)
+            prior_attempt = asset.get('migration_attempt', {})
+            if not target or (prior_attempt.get('cms_url') == target
+                              and prior_attempt.get('expected_sha256') == old.get('attachment_sha256')):
+                held += 1
+                continue
+            due.append((asset.get('last_attempt_at') or '', ident, row, old, asset, target))
+        elif row.get('document_url') and age_days(asset.get('last_check_at'), now) >= 1:
+            due.append((asset.get('last_attempt_at') or '', ident, row, old, asset, None))
     due.sort(key=lambda value: (value[0], value[1]))
     errors, extras = [], []
     budget = source.get('asset_budget', 2)
-    for _, ident, row, old, asset in due[:budget]:
+    for _, ident, row, old, asset, target in due[:budget]:
         next_asset = {**asset, 'last_attempt_at': now}
+        if target:
+            # A carrier-byte receipt is not publication lineage or issuer
+            # recovery. Keep last_error, last_check_at and original fingerprint.
+            attempt = {'cms_url': target, 'legacy_url': old['document_url'],
+                       'expected_sha256': old['attachment_sha256'], 'attempted_at': now,
+                       'publication_lineage': 'unresolved', 'status': 'unverified'}
+            try:
+                status, _, body, final = transport.fetch(target, headers={},
+                    max_bytes=source.get('max_asset_bytes', 15_000_000))
+                if status != 200 or final != target or not body.lstrip().startswith(b'%PDF-'):
+                    raise ValueError('Migration requires full PDF at exact CMS URL')
+                actual = digest(body)
+                if actual != old['attachment_sha256']:
+                    raise ValueError('Migration candidate digest mismatch')
+                attempt.update(status='byte-match', actual_sha256=actual, byte_count=len(body))
+            except Exception as exc:
+                attempt.update(status='failed', error=str(exc)[:250])
+            next_asset['migration_attempt'] = attempt
+            row['asset'] = next_asset
+            extras.append((ident, row, old))
+            continue
         try:
             validators = {}
             same_document = old.get('document_url') == row['document_url']
@@ -85,7 +149,7 @@ def _check_assets(state, source, rows, now, transport):
         row['asset'] = next_asset
         if ident not in current:
             extras.append((ident, row, old))
-    return extras, errors, len(due), min(len(due), budget)
+    return extras, errors, len(due) + held, min(len(due), budget)
 
 
 def collect_tcct(state, source, now, transport=None):
