@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-08T02:08:15Z",
+  "generated_at": "2026-12-08T13:19:56Z",
   "records": [
+    {
+      "event_id": "health-d39e3251464eb889ea86fa5000abbfd5",
+      "message": "HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Read timed out. (read timeout=8)",
+      "observed_at": "2026-12-08T13:19:56Z",
+      "official_url": "https://pr.tisi.go.th/feed/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-06",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-b3b103ca6d5962ad6e12942ea35f500a",
+      "message": null,
+      "observed_at": "2026-12-08T13:19:56Z",
+      "official_url": "https://www.ocpb.go.th/index.php?filename=index",
+      "previous_status": "failed",
+      "regulator_id": "ocpb",
+      "source_id": "ocpb-home",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-021a0ba539b1b909ff49b1193e688b44",
+      "message": "HTTPSConnectionPool(host='tcps.tisi.go.th', port=443): Read timed out.",
+      "observed_at": "2026-12-08T13:19:56Z",
+      "official_url": "https://tcps.tisi.go.th/public/StandardList.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-03",
+      "status": "failed"
+    },
     {
       "event_id": "health-0b03b77fb1873386ffb6a269f8de0fd9",
       "message": "Attachment checks: HTTP 404",
