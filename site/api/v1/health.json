@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-08T13:19:56Z",
+  "generated_at": "2026-12-09T00:46:48Z",
   "records": [
+    {
+      "event_id": "health-e5dd2c806059cef11d80c712810ec92b",
+      "message": null,
+      "observed_at": "2026-12-09T00:46:48Z",
+      "official_url": "https://pr.tisi.go.th/feed/",
+      "previous_status": "failed",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-06",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-c0da4467520902431fb6e4c1dfef576e",
+      "message": null,
+      "observed_at": "2026-12-09T00:46:48Z",
+      "official_url": "https://tcps.tisi.go.th/public/StandardList.aspx",
+      "previous_status": "failed",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-03",
+      "status": "healthy"
+    },
     {
       "event_id": "health-d39e3251464eb889ea86fa5000abbfd5",
       "message": "HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Read timed out. (read timeout=8)",
