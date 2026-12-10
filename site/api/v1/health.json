@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-10T04:12:55Z",
+  "generated_at": "2026-12-10T19:46:39Z",
   "records": [
+    {
+      "event_id": "health-6ef520a83484bd4abca1f5494e648b3d",
+      "message": "Robots policy unresolved: HTTP 502",
+      "observed_at": "2026-12-10T19:46:39Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "healthy",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-5f33f63512b5dbfc776ebdc9574e1960",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-10T19:46:39Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-4a41bc30fa4fc3a0e70213a03f3e0034",
+      "message": null,
+      "observed_at": "2026-12-10T19:46:39Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "failed",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "healthy"
+    },
     {
       "event_id": "health-8e4c44c745945c549e215d47682ebf01",
       "message": "Robots policy unresolved: HTTP 503",
