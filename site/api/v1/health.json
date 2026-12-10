@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-12-09T12:51:10Z",
+  "generated_at": "2026-12-10T04:12:55Z",
   "records": [
+    {
+      "event_id": "health-8e4c44c745945c549e215d47682ebf01",
+      "message": "Robots policy unresolved: HTTP 503",
+      "observed_at": "2026-12-10T04:12:55Z",
+      "official_url": "https://tcps.tisi.go.th/public/StandardList.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-03",
+      "status": "blocked"
+    },
     {
       "event_id": "health-e5dd2c806059cef11d80c712810ec92b",
       "message": null,
