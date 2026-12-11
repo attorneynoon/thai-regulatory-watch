@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-10T19:46:39Z",
+  "generated_at": "2026-12-11T10:19:09Z",
   "records": [
+    {
+      "event_id": "health-9e5a307d0d28c115d63f1004e521e5a0",
+      "message": null,
+      "observed_at": "2026-12-11T10:19:09Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "blocked",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-0c9f1ee4d7ee6438489b11fbf3a4fd3d",
+      "message": "HTTPSConnectionPool(host='www.etda.or.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-11T10:19:09Z",
+      "official_url": "https://www.etda.or.th/th/Useful-Resource/knowledge-sharing/articles.aspx",
+      "previous_status": "healthy",
+      "regulator_id": "etda",
+      "source_id": "etda-listing-03",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-01ec8dfc883f10abe04aec5285b3bff1",
+      "message": null,
+      "observed_at": "2026-12-11T10:19:09Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-6ef520a83484bd4abca1f5494e648b3d",
       "message": "Robots policy unresolved: HTTP 502",
