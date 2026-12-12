@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-12T04:16:22Z",
+  "generated_at": "2026-12-12T19:49:29Z",
   "records": [
+    {
+      "event_id": "health-87a475ca23832169bdec34b3d852b123",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-12T19:49:29Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-49a248c7035470aed3b00fc0357bdfd5",
+      "message": null,
+      "observed_at": "2026-12-12T19:49:29Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "degraded",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "healthy"
+    },
     {
       "event_id": "health-ff32ebb3e083996b0a23e8e49fb4b75b",
       "message": "Attachment checks: Response exceeds byte budget (limit=15000000; received_at_least=15007744; HTTP=200; content_type=application/pdf)",
