@@ -54,7 +54,18 @@ def _check_assets(state, source, rows, now, transport):
     due.sort(key=lambda value: (value[0], value[1]))
     errors, extras = [], []
     budget = source.get('asset_budget', 2)
-    for _, ident, row, old, asset in due[:budget]:
+    selected = due[:budget]
+    # Keep current listing and retained historical checks in separate lanes.
+    # Preserve oldest-first within each lane and never increase the budget.
+    if budget >= 2:
+        active_due = next((entry for entry in due if entry[1] in current), None)
+        retained_due = next((entry for entry in due if entry[1] not in current), None)
+        if active_due is not None and retained_due is not None:
+            reserved = {active_due[1], retained_due[1]}
+            selected = [active_due, retained_due]
+            selected.extend(entry for entry in due if entry[1] not in reserved)
+            selected = selected[:budget]
+    for _, ident, row, old, asset in selected:
         next_asset = {**asset, 'last_attempt_at': now}
         try:
             validators = {}
@@ -146,8 +157,21 @@ def collect_tcct(state, source, now, transport=None):
             listing_pages_checked=page_count, pagination_truncated=False, item_limit_reached=False,
             listing_complete=True, attachment_backlog=max(0, due - checked), attachment_checks=checked,
             tcct_listing_warnings=report['warnings'], tcct_download_count=report['download_count'])
-        set_health(staged, source, 'degraded' if errors else 'healthy', now,
-                   'Attachment checks: ' + '; '.join(sorted(set(errors))) if errors else None)
+        # An unchecked, unresolved error must not disappear from health
+        # merely because a different attachment was checked in this batch.
+        current_ids = {item_identity(source, row) for row in rows}
+        unresolved = [(ident, observation['asset']['last_error'])
+                      for ident, observation in staged_source['observations'].items()
+                      if observation.get('document_url')
+                      and observation.get('asset', {}).get('last_error')]
+        active_errors = sum(ident in current_ids for ident, _ in unresolved)
+        retained_errors = len(unresolved) - active_errors
+        error_types = sorted(set(errors) | {error for _, error in unresolved})
+        message = ('Attachment checks: current unresolved=' + str(active_errors)
+                   + '; retained unresolved=' + str(retained_errors)
+                   + '; ' + '; '.join(error_types)) if error_types else None
+        set_health(staged, source, 'degraded' if error_types else 'healthy', now,
+                   message[:350] if message else None)
         state.clear()
         state.update(staged)
     except Exception as exc:
