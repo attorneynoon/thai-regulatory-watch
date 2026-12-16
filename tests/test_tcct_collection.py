@@ -215,6 +215,35 @@ class TcctCollectionTests(unittest.TestCase):
         self.assertEqual(status['tcct_migration_version'], SOURCE['tcct_migration_version'])
         self.assertEqual(state['events'][0]['event_type'], 'BASELINE')
 
+    def test_retained_attachment_failure_survives_successful_budgeted_batch(self):
+        state = empty_state()
+        payloads = api_pages(2, files=True)
+        source = {**SOURCE, 'asset_budget': 1}
+        status, _ = self.collect(state, payloads, source=source,
+                                 asset=ValueError('Synthetic HTTP 404'))
+        self.assertEqual(status['status'], 'degraded')
+        self.assertEqual(status['attachment_checks'], 1)
+        failed_id = next(ident for ident, observation in status['observations'].items()
+                         if observation.get('asset', {}).get('last_error'))
+        previous_success = status.get('last_success_at')
+        status, _ = self.collect(state, payloads, source=source, now=LATER)
+        self.assertEqual(status['attachment_checks'], 1)
+        self.assertEqual(status['status'], 'degraded')
+        self.assertIn('Synthetic HTTP 404', status['last_error'])
+        self.assertEqual(status.get('last_success_at'), previous_success)
+        self.assertIn('Synthetic HTTP 404', status['observations'][failed_id]['asset']['last_error'])
+        # With no attachment budget, a listing-only success cannot clear the error.
+        status, _ = self.collect(state, payloads, source={**source, 'asset_budget': 0}, now=LATER)
+        self.assertEqual(status['attachment_checks'], 0)
+        self.assertEqual(status['status'], 'degraded')
+        # The actual failing observation is retried successfully; health can recover.
+        status, _ = self.collect(state, payloads, source=source, now=LATER)
+        self.assertEqual(status['attachment_checks'], 1)
+        self.assertIsNone(status['observations'][failed_id]['asset']['last_error'])
+        self.assertEqual(status['status'], 'healthy', status.get('last_error'))
+        self.assertEqual(status['last_success_at'], LATER)
+        self.assertEqual(len(state['items']), 2)
+
     def test_changed_primary_url_outside_budget_drops_old_asset_and_is_due_same_day(self):
         state = empty_state()
         payloads = api_pages(1, files=True)

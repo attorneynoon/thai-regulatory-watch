@@ -146,8 +146,17 @@ def collect_tcct(state, source, now, transport=None):
             listing_pages_checked=page_count, pagination_truncated=False, item_limit_reached=False,
             listing_complete=True, attachment_backlog=max(0, due - checked), attachment_checks=checked,
             tcct_listing_warnings=report['warnings'], tcct_download_count=report['download_count'])
-        set_health(staged, source, 'degraded' if errors else 'healthy', now,
-                   'Attachment checks: ' + '; '.join(sorted(set(errors))) if errors else None)
+        # A budgeted batch can succeed while earlier attachment failures remain.
+        # Keep the source degraded until the retained failing observations recover.
+        # URL changes already clear old asset metadata in apply_observations.
+        retained_errors = [
+            observation['asset']['last_error']
+            for observation in staged_source['observations'].values()
+            if observation.get('document_url') and observation.get('asset', {}).get('last_error')
+        ]
+        all_errors = sorted(set(errors + retained_errors))
+        set_health(staged, source, 'degraded' if all_errors else 'healthy', now,
+                   'Attachment checks: ' + '; '.join(all_errors) if all_errors else None)
         state.clear()
         state.update(staged)
     except Exception as exc:
