@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-12-16T06:37:03Z",
+  "generated_at": "2026-12-16T18:00:57Z",
   "records": [
+    {
+      "event_id": "health-c211451dbbbb14cc96a46ba6e888e355",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-16T18:00:57Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-39c6b4d62d2e82d9b963f1b4712123fa",
       "message": null,
