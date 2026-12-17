@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-16T18:00:57Z",
+  "generated_at": "2026-12-17T00:11:10Z",
   "records": [
+    {
+      "event_id": "health-ef2c1f6207ff1880c07497d13b29528f",
+      "message": "HTTP 522",
+      "observed_at": "2026-12-17T00:11:10Z",
+      "official_url": "https://www.ncsa.or.th/data/output/news.json",
+      "previous_status": "healthy",
+      "regulator_id": "ncsa",
+      "source_id": "ncsa-listing-01",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-e8b57e9626b2f4b8ca91b5da52dc2f47",
+      "message": null,
+      "observed_at": "2026-12-17T00:11:10Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-c211451dbbbb14cc96a46ba6e888e355",
       "message": "Access unavailable: HTTP 403",
