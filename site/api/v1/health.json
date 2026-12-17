@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-17T13:14:47Z",
+  "generated_at": "2026-12-17T18:30:14Z",
   "records": [
+    {
+      "event_id": "health-c8a14ff893b2217d671c997b065f8598",
+      "message": null,
+      "observed_at": "2026-12-17T18:30:14Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "blocked",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-321be81487a4061b607ce931216d593a",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-17T18:30:14Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-e0b16ad94129bf988e9e0adbde8bdca0",
       "message": null,
