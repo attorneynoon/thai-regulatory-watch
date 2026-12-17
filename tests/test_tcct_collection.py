@@ -258,6 +258,53 @@ class TcctCollectionTests(unittest.TestCase):
             self.assertEqual(raw.call_count, 1)
             self.assertEqual(policy.call_count, 1)
 
+    def test_attachment_robots_redirect_stops_before_content_request(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        private = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000002'
+        robots = 'https://api.tcct.or.th/robots.txt'
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_raw', return_value=(302, {'Location': private}, b'')) as raw:
+            with self.assertRaisesRegex(AccessBlocked, 'robots redirect outside policy path'):
+                transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+            self.assertEqual(raw.call_count, 1)
+            self.assertEqual(raw.call_args.args[0], robots)
+
+    def test_attachment_robots_guard_uses_separate_policy_cache(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        private = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000002'
+        robots = 'https://api.tcct.or.th/robots.txt'
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_raw', return_value=(200, {}, b'User-agent: *\nAllow: /')) as raw:
+            transport._policy(public)
+            self.assertEqual(raw.call_count, 1)
+        with patch.object(transport, '_raw', return_value=(302, {'Location': private}, b'')) as raw:
+            with self.assertRaisesRegex(AccessBlocked, 'robots redirect outside policy path'):
+                transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+            self.assertEqual(raw.call_count, 1)
+            self.assertEqual(raw.call_args.args[0], robots)
+
+    def test_attachment_robots_guard_preserves_policy_checks(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        robots = 'https://api.tcct.or.th/robots.txt'
+        for status, body in ((429, b''), (200, b'User-agent: *\nDisallow: /upload/')):
+            with self.subTest(status=status):
+                transport = Transport(SOURCE['allowed_hosts'])
+                with patch.object(transport, '_raw', return_value=(status, {}, body)) as raw:
+                    with self.assertRaises(AccessBlocked):
+                        transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+                    self.assertEqual(raw.call_count, 1)
+                    self.assertEqual(raw.call_args.args[0], robots)
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_raw', side_effect=[(200, {}, b'User-agent: *\nAllow: /'), (200, {}, b'%PDF-1.4')]) as raw:
+            self.assertEqual(transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))[2], b'%PDF-1.4')
+            self.assertEqual([c.args[0] for c in raw.call_args_list], [robots, public])
+
     def test_asset_failure_degrades_complete_listing_and_still_finishes_baseline(self):
         state = empty_state()
         status, _ = self.collect(state, api_pages(1, files=True), source={**SOURCE, 'asset_budget': 1}, asset=ValueError('Synthetic PDF failure'))
