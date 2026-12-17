@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-17T05:58:10Z",
+  "generated_at": "2026-12-17T13:14:47Z",
   "records": [
+    {
+      "event_id": "health-e0b16ad94129bf988e9e0adbde8bdca0",
+      "message": null,
+      "observed_at": "2026-12-17T13:14:47Z",
+      "official_url": "https://www.thaicert.or.th/cyber-threat-news-th/",
+      "previous_status": "blocked",
+      "regulator_id": "thaicert",
+      "source_id": "thaicert-watch",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-c158c7d3be4a75b6ab42ae9fbac4842f",
+      "message": "Robots policy unresolved: HTTP 502",
+      "observed_at": "2026-12-17T13:14:47Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "healthy",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-66c82533dee5a528472af92063dd194e",
+      "message": "Attachment checks: HTTP 404",
+      "observed_at": "2026-12-17T13:14:47Z",
+      "official_url": "https://www.tcct.or.th/category/verdict-mergers",
+      "previous_status": "healthy",
+      "regulator_id": "tcct",
+      "source_id": "tcct-merger",
+      "status": "degraded"
+    },
     {
       "event_id": "health-dcc3544729441e4813d39f17ea294aed",
       "message": null,
