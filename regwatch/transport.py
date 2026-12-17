@@ -127,7 +127,8 @@ class Transport:
             raise AccessBlocked("Disallowed by robots.txt")
         return delay
 
-    def fetch(self, url, headers=None, max_bytes=4_000_000, form=None, json_body=None):
+    def fetch(self, url, headers=None, max_bytes=4_000_000, form=None, json_body=None,
+              content_url_guard=None):
         if json_body is not None:
             from .tcct_api import validate_request
             validate_request(url, json_body)
@@ -135,6 +136,8 @@ class Transport:
                 raise ValueError('Form and JSON POST cannot be combined')
         for _ in range(5):
             url = allowed_url(url, self.hosts)
+            if content_url_guard is not None and not content_url_guard(url):
+                raise AccessBlocked('Content URL not authorized for this attachment check')
             delay = self._policy(url)
             kwargs = {'form': form}
             if json_body is not None:

@@ -43,18 +43,49 @@ def _legacy_404(observation):
             and 'HTTP 404' in (observation.get('asset', {}).get('last_error') or ''))
 
 
+def _cms_attachment(url):
+    parsed = urlsplit(url or '')
+    return parsed.hostname == 'api.tcct.or.th' and parsed.path.startswith('/upload/')
+
+
+def _public_primary_urls(current):
+    """Require current affirmative visibility; conflicting metadata fails closed."""
+    flags = {}
+    for row in current.values():
+        for download in (row.get('source_metadata') or {}).get('downloads', []):
+            if not isinstance(download, dict):
+                continue
+            url = download.get('fileUrl')
+            if isinstance(url, str):
+                flags.setdefault(url, []).append(download.get('isPublic') is True)
+    return {row['document_url'] for row in current.values()
+            if _cms_attachment(row.get('document_url'))
+            and flags.get(row['document_url']) and all(flags[row['document_url']])}
+
+
+def _attachment_guard(initial, public_urls):
+    """Check each content URL before requesting it; CMS requests stay exact."""
+    def authorized(url):
+        if _cms_attachment(initial):
+            return url == initial and url in public_urls
+        return not _cms_attachment(url) or url in public_urls
+    return authorized
+
+
 def _migration_candidate(old, current, observations, source):
     """Only current listing members with a prior same-URL, same-scope digest."""
     expected = old.get('attachment_sha256') or ''
     if not re.fullmatch(r'[0-9a-f]{64}', expected):
         return None
     candidates = set()
+    public_urls = _public_primary_urls(current)
     for ident, row in current.items():
         prior = observations.get(ident, {})
         target = row.get('document_url') or ''
         u = urlsplit(target)
         asset = prior.get('asset', {})
-        if (prior.get('source_id') == source['id']
+        if (target in public_urls
+                and prior.get('source_id') == source['id']
                 and prior.get('document_url') == target
                 and prior.get('attachment_sha256') == expected
                 and asset.get('last_check_at') and not asset.get('last_error')
@@ -71,6 +102,7 @@ def _check_assets(state, source, rows, now, transport):
     from .collector import age_days
     observations = source_state(state, source['id'])['observations']
     current = {item_identity(source, row): row for row in rows}
+    public_urls = _public_primary_urls(current)
     assets = dict(current)
     fields = ('title', 'summary', 'published_at', 'publication_date_raw', 'modified_at',
               'selected_text_sha256', 'document_url', 'document_id', 'tcct_record_id', 'source_metadata')
@@ -78,10 +110,17 @@ def _check_assets(state, source, rows, now, transport):
         if old.get('document_url') and ident not in assets:
             assets[ident] = {key: deepcopy(old[key]) for key in fields if key in old}
             assets[ident]['url'] = old['canonical_url']
-    due, held = [], 0
+    due, held, authorization_errors = [], 0, []
     for ident, row in assets.items():
         old = observations.get(ident, {})
         asset = old.get('asset', {}) if old.get('document_url') == row.get('document_url') else {}
+        if _cms_attachment(row.get('document_url')) and (
+                ident not in current or row['document_url'] not in public_urls):
+            # Stale or private attachment metadata is not authorization.
+            # Preserve prior error/digest; do not spend a network budget slot.
+            held += 1
+            authorization_errors.append('CMS attachment public visibility not verified')
+            continue
         if ident not in current and _legacy_404(old):
             # Do not keep probing a retired URL. One bounded candidate attempt
             # per distinct target+digest; failures remain visible in health.
@@ -95,7 +134,7 @@ def _check_assets(state, source, rows, now, transport):
         elif row.get('document_url') and age_days(asset.get('last_check_at'), now) >= 1:
             due.append((asset.get('last_attempt_at') or '', ident, row, old, asset, None))
     due.sort(key=lambda value: (value[0], value[1]))
-    errors, extras = [], []
+    errors, extras = authorization_errors, []
     budget = source.get('asset_budget', 2)
     selected = due[:budget]
     # Keep current listing and retained historical checks in separate lanes.
@@ -118,7 +157,8 @@ def _check_assets(state, source, rows, now, transport):
                        'publication_lineage': 'unresolved', 'status': 'unverified'}
             try:
                 status, _, body, final = transport.fetch(target, headers={},
-                    max_bytes=source.get('max_asset_bytes', 15_000_000))
+                    max_bytes=source.get('max_asset_bytes', 15_000_000),
+                    content_url_guard=_attachment_guard(target, public_urls))
                 if status != 200 or final != target or not body.lstrip().startswith(b'%PDF-'):
                     raise ValueError('Migration requires full PDF at exact CMS URL')
                 actual = digest(body)
@@ -140,7 +180,8 @@ def _check_assets(state, source, rows, now, transport):
                 if asset.get('last_modified'):
                     validators['If-Modified-Since'] = asset['last_modified']
             status, headers, body, final = transport.fetch(row['document_url'], headers=validators,
-                max_bytes=source.get('max_asset_bytes', 15_000_000))
+                max_bytes=source.get('max_asset_bytes', 15_000_000),
+                content_url_guard=_attachment_guard(row['document_url'], public_urls))
             if status == 304:
                 if not same_document or not old.get('attachment_sha256'):
                     raise ValueError('304 without prior fingerprint for this document')
