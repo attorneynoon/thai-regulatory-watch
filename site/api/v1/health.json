@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-17T00:11:10Z",
+  "generated_at": "2026-12-17T05:58:10Z",
   "records": [
+    {
+      "event_id": "health-dcc3544729441e4813d39f17ea294aed",
+      "message": null,
+      "observed_at": "2026-12-17T05:58:10Z",
+      "official_url": "https://www.ncsa.or.th/data/output/news.json",
+      "previous_status": "failed",
+      "regulator_id": "ncsa",
+      "source_id": "ncsa-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-dcb22e314a0eba8c2c9724a11d25dbcb",
+      "message": "Robots unavailable: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "observed_at": "2026-12-17T05:58:10Z",
+      "official_url": "https://www.thaicert.or.th/cyber-threat-news-th/",
+      "previous_status": "healthy",
+      "regulator_id": "thaicert",
+      "source_id": "thaicert-watch",
+      "status": "blocked"
+    },
     {
       "event_id": "health-ef2c1f6207ff1880c07497d13b29528f",
       "message": "HTTP 522",
