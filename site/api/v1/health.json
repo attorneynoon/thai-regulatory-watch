@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-18T09:43:09Z",
+  "generated_at": "2026-12-18T16:17:54Z",
   "records": [
+    {
+      "event_id": "health-5c05ce75c7a87e0e0413e291a12fde68",
+      "message": null,
+      "observed_at": "2026-12-18T16:17:54Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "blocked",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-55bd3d335121079908349a0e519b8b85",
+      "message": null,
+      "observed_at": "2026-12-18T16:17:54Z",
+      "official_url": "https://www.tcct.or.th/category/verdict",
+      "previous_status": "degraded",
+      "regulator_id": "tcct",
+      "source_id": "tcct-unfair",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-2f73a9884bfa9bf43edf318dd248caf9",
+      "message": "HTTPSConnectionPool(host='www.cifs.go.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-18T16:17:54Z",
+      "official_url": "https://www.cifs.go.th/index.php?mod=news",
+      "previous_status": "healthy",
+      "regulator_id": "cifs",
+      "source_id": "cifs-watch",
+      "status": "failed"
+    },
     {
       "event_id": "health-f1c2c9decfb3c9030d5e1ec7c0adcf27",
       "message": "Robots policy unresolved: HTTP 502",
