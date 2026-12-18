@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-18T02:24:08Z",
+  "generated_at": "2026-12-18T09:43:09Z",
   "records": [
+    {
+      "event_id": "health-f1c2c9decfb3c9030d5e1ec7c0adcf27",
+      "message": "Robots policy unresolved: HTTP 502",
+      "observed_at": "2026-12-18T09:43:09Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "healthy",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-a129c86d0aa645d5d2bdd86c7adcaf69",
+      "message": null,
+      "observed_at": "2026-12-18T09:43:09Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "degraded",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "healthy"
+    },
     {
       "event_id": "health-2779a78e4be7b95b7c4515b7b23a880d",
       "message": "Attachment checks: Document is not a PDF",
