@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-17T22:51:37Z",
+  "generated_at": "2026-12-18T02:24:08Z",
   "records": [
+    {
+      "event_id": "health-2779a78e4be7b95b7c4515b7b23a880d",
+      "message": "Attachment checks: Document is not a PDF",
+      "observed_at": "2026-12-18T02:24:08Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "healthy",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "degraded"
+    },
+    {
+      "event_id": "health-0e5c16e349a0829bcfd8a85ce2aaf7e1",
+      "message": null,
+      "observed_at": "2026-12-18T02:24:08Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-c8a14ff893b2217d671c997b065f8598",
       "message": null,
