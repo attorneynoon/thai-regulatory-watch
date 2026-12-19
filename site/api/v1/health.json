@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-19T13:17:02Z",
+  "generated_at": "2026-12-19T17:42:41Z",
   "records": [
+    {
+      "event_id": "health-dbdfd5e6d255491cae2c4527fbf47806",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-19T17:42:41Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-d6f71a06fdf8316ed758193d80489fc5",
+      "message": null,
+      "observed_at": "2026-12-19T17:42:41Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "blocked",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-9b3a5865bc0fe0938712e33ab643838b",
+      "message": null,
+      "observed_at": "2026-12-19T17:42:41Z",
+      "official_url": "https://www.mol.go.th/",
+      "previous_status": "blocked",
+      "regulator_id": "mol",
+      "source_id": "mol-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-b1ca52308cdcdcc6455d949265291a17",
       "message": "Robots unavailable: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
