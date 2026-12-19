@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-19T17:42:41Z",
+  "generated_at": "2026-12-19T21:24:29Z",
   "records": [
+    {
+      "event_id": "health-c685cab35ac7a150966c6c19d4f6f395",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Read timed out. (read timeout=8)",
+      "observed_at": "2026-12-19T21:24:29Z",
+      "official_url": "https://pr.tisi.go.th/feed/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-06",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-b6e96286e36f6e417421fa340504322e",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-19T21:24:29Z",
+      "official_url": "https://pr.tisi.go.th/category/เอกสารเผยแพร่/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-05",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-88f90287d20292dc8947becc6bea7db9",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-19T21:24:29Z",
+      "official_url": "https://pr.tisi.go.th/category/ข่าวประชาสัมพันธ์/",
+      "previous_status": "healthy",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-04",
+      "status": "blocked"
+    },
     {
       "event_id": "health-dbdfd5e6d255491cae2c4527fbf47806",
       "message": "Access unavailable: HTTP 403",
