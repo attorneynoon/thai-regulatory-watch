@@ -34,6 +34,9 @@ def api_pages(total=13, *, files=False, key='verdict'):
             raw.update(id=str(UUID(int=number)), title='Synthetic publication ' + str(number))
             if not files:
                 raw.update(file_list=[], content='<p>Public source body</p>')
+            else:
+                for download in raw['file_list']:
+                    download['isPublic'] = True
     return result
 
 
@@ -202,10 +205,105 @@ class TcctCollectionTests(unittest.TestCase):
         self.assertEqual(status['status'], 'healthy', status.get('last_error'))
         event = state['events'][0]
         self.assertEqual(len(event['source_metadata']['downloads']), 2)
-        self.assertFalse(event['source_metadata']['downloads'][0]['isPublic'])
+        self.assertTrue(event['source_metadata']['downloads'][0]['isPublic'])
         self.assertEqual(event['attachment_sha256'], digest(b'%PDF-1.4 synthetic'))
         self.assertEqual(transport.calls[-1][1]['max_bytes'], 40_000_000)
         self.assertEqual(event['source_metadata']['link_role'], 'document')
+
+    def test_private_primary_retained_as_metadata_without_network(self):
+        payloads = api_pages(1, files=True)
+        payloads[1]['data']['contents'][0]['file_list'][0]['isPublic'] = False
+        state = empty_state()
+        status, transport = self.collect(state, payloads, source={**SOURCE, 'asset_budget': 1})
+        self.assertEqual([url for url, _ in transport.calls], [ENDPOINT])
+        self.assertEqual(status['status'], 'degraded')
+        self.assertEqual(status['attachment_checks'], 0)
+        self.assertEqual(status['attachment_backlog'], 1)
+        self.assertFalse(state['events'][0]['source_metadata']['downloads'][0]['isPublic'])
+        self.assertIsNone(state['events'][0]['attachment_sha256'])
+        validate_state(state)
+
+    def test_public_guard_denies_conflicts_and_retained_cms(self):
+        from regwatch.tcct_collector import _check_assets
+        cms_url = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        row = {'url': cms_url, 'document_url': cms_url, 'title': 'CMS',
+               'tcct_record_id': str(UUID(int=1)),
+               'source_metadata': {'downloads': [{'fileUrl': cms_url, 'isPublic': True}]}}
+        conflict = deepcopy(row)
+        conflict['tcct_record_id'] = str(UUID(int=2))
+        conflict['source_metadata']['downloads'][0]['isPublic'] = False
+        source = {**SOURCE, 'asset_budget': 2}
+        for rows, retained in (([row, conflict], False), ([], True)):
+            with self.subTest(retained=retained):
+                state = empty_state()
+                if retained:
+                    apply_observations(state, source, [row], NOW)
+                transport = ApiTransport({})
+                _, errors, due, checked = _check_assets(state, source, deepcopy(rows), LATER, transport)
+                self.assertEqual(transport.calls, [])
+                self.assertEqual(checked, 0)
+                self.assertEqual(due, 1 if retained else 2)
+                self.assertTrue(errors)
+
+    def test_attachment_redirect_guard_stops_before_second_request(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        private = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000002'
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_policy', return_value=0) as policy, \
+                patch.object(transport, '_raw', return_value=(302, {'Location': private}, b'')) as raw:
+            with self.assertRaises(AccessBlocked):
+                transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+            self.assertEqual(raw.call_count, 1)
+            self.assertEqual(policy.call_count, 1)
+
+    def test_attachment_robots_redirect_stops_before_content_request(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        private = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000002'
+        robots = 'https://api.tcct.or.th/robots.txt'
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_raw', return_value=(302, {'Location': private}, b'')) as raw:
+            with self.assertRaisesRegex(AccessBlocked, 'robots redirect outside policy path'):
+                transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+            self.assertEqual(raw.call_count, 1)
+            self.assertEqual(raw.call_args.args[0], robots)
+
+    def test_attachment_robots_guard_uses_separate_policy_cache(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        private = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000002'
+        robots = 'https://api.tcct.or.th/robots.txt'
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_raw', return_value=(200, {}, b'User-agent: *\nAllow: /')) as raw:
+            transport._policy(public)
+            self.assertEqual(raw.call_count, 1)
+        with patch.object(transport, '_raw', return_value=(302, {'Location': private}, b'')) as raw:
+            with self.assertRaisesRegex(AccessBlocked, 'robots redirect outside policy path'):
+                transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+            self.assertEqual(raw.call_count, 1)
+            self.assertEqual(raw.call_args.args[0], robots)
+
+    def test_attachment_robots_guard_preserves_policy_checks(self):
+        from regwatch.tcct_collector import _attachment_guard
+        from regwatch.transport import Transport, AccessBlocked
+        public = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        robots = 'https://api.tcct.or.th/robots.txt'
+        for status, body in ((429, b''), (200, b'User-agent: *\nDisallow: /upload/')):
+            with self.subTest(status=status):
+                transport = Transport(SOURCE['allowed_hosts'])
+                with patch.object(transport, '_raw', return_value=(status, {}, body)) as raw:
+                    with self.assertRaises(AccessBlocked):
+                        transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))
+                    self.assertEqual(raw.call_count, 1)
+                    self.assertEqual(raw.call_args.args[0], robots)
+        transport = Transport(SOURCE['allowed_hosts'])
+        with patch.object(transport, '_raw', side_effect=[(200, {}, b'User-agent: *\nAllow: /'), (200, {}, b'%PDF-1.4')]) as raw:
+            self.assertEqual(transport.fetch(public, content_url_guard=_attachment_guard(public, {public}))[2], b'%PDF-1.4')
+            self.assertEqual([c.args[0] for c in raw.call_args_list], [robots, public])
 
     def test_asset_failure_degrades_complete_listing_and_still_finishes_baseline(self):
         state = empty_state()
@@ -214,6 +312,156 @@ class TcctCollectionTests(unittest.TestCase):
         self.assertEqual(status['last_count'], 1)
         self.assertEqual(status['tcct_migration_version'], SOURCE['tcct_migration_version'])
         self.assertEqual(state['events'][0]['event_type'], 'BASELINE')
+
+    def test_budget_reserves_current_and_retained_check_without_clearing_old_errors(self):
+        state = empty_state()
+        old_time = '2026-11-10T00:00:00Z'
+        legacy_urls = ['https://www.tcct.or.th/legacy1.pdf',
+                       'https://www.tcct.or.th/legacy2.pdf']
+        apply_observations(state, SOURCE, [
+            {'url': url, 'document_url': url, 'title': 'Retained legacy',
+             'attachment_sha256': digest(b'%PDF-1.4 historical'),
+             'asset': {'last_attempt_at': old_time, 'last_error': 'HTTP 404'}}
+            for url in legacy_urls], old_time)
+        source = {**SOURCE, 'asset_budget': 1}
+        status, first = self.collect(state, api_pages(1, files=True), source=source)
+        current_url = next(url for url, _ in first.calls if url != ENDPOINT)
+        self.assertNotIn(current_url, legacy_urls)
+        self.assertEqual(status['status'], 'degraded')
+        self.assertIn('retained unresolved=2', status['last_error'])
+        self.assertEqual(status['attachment_checks'], 1)
+        status, second = self.collect(state, api_pages(1, files=True),
+                                      source={**SOURCE, 'asset_budget': 2}, now=LATER)
+        checked = [url for url, _ in second.calls if url != ENDPOINT]
+        self.assertEqual(len(checked), 2)
+        self.assertIn(current_url, checked)
+        self.assertEqual(len(set(checked) & set(legacy_urls)), 1)
+        self.assertEqual(status['status'], 'degraded')
+        self.assertIn('retained unresolved=1', status['last_error'])
+        self.assertEqual(status['attachment_checks'], 2)
+        validate_state(state)
+
+    def test_unchecked_current_attachment_error_cannot_turn_health_green(self):
+        state = empty_state()
+        payloads = api_pages(1, files=True)
+        failed, _ = self.collect(state, payloads, source={**SOURCE, 'asset_budget': 1},
+                                 asset=ValueError('HTTP 404'))
+        self.assertEqual(failed['status'], 'degraded')
+        self.assertIn('current unresolved=1', failed['last_error'])
+        held, no_check = self.collect(state, payloads, now=LATER)
+        self.assertEqual(len(no_check.calls), 1)
+        self.assertEqual(held['status'], 'degraded')
+        self.assertIn('current unresolved=1', held['last_error'])
+        self.assertEqual(held['attachment_checks'], 0)
+        repaired, checked = self.collect(state, payloads,
+                                         source={**SOURCE, 'asset_budget': 1}, now=LATER)
+        self.assertEqual(len(checked.calls), 2)
+        self.assertEqual(repaired['status'], 'healthy')
+        self.assertIsNone(repaired['last_error'])
+        validate_state(state)
+
+    def test_changed_primary_locator_does_not_inherit_old_error(self):
+        state = empty_state()
+        payloads = api_pages(1, files=True)
+        self.collect(state, payloads, source={**SOURCE, 'asset_budget': 1},
+                     asset=ValueError('HTTP 404'))
+        payloads[1]['data']['contents'][0]['file_list'][0]['fileUrl'] = (
+            'https://api.tcct.or.th/upload/new-locator')
+        status, _ = self.collect(state, payloads, now=LATER)
+        observation = next(iter(status['observations'].values()))
+        self.assertEqual(observation['asset'], {})
+        self.assertIsNone(observation['attachment_sha256'])
+        self.assertEqual(status['attachment_backlog'], 1)
+        validate_state(state)
+
+    def test_legacy_migration_route_preserves_failure_identity_and_budget(self):
+        from regwatch.tcct_collector import _check_assets
+        from regwatch.engine import item_identity
+        legacy_url = 'https://www.tcct.or.th/assets/portals/1/files/retired.pdf'
+        cms_url = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        pdf = b'%PDF-1.4 synthetic migration'
+        expected = digest(pdf)
+        legacy = {'url': legacy_url, 'document_url': legacy_url, 'title': 'Legacy',
+                  'attachment_sha256': expected, 'asset': {'last_error': 'HTTP 404'}}
+        cms = {'url': cms_url, 'document_url': cms_url, 'title': 'CMS',
+               'tcct_record_id': str(UUID(int=1)), 'attachment_sha256': expected,
+               'source_metadata': {'downloads': [{'fileUrl': cms_url, 'isPublic': True}]},
+               'asset': {'last_check_at': LATER, 'last_error': None}}
+        for response, expected_status in ((pdf, 'byte-match'), (b'%PDF-1.4 different', 'failed'),
+                                          (b'<html>blocked</html>', 'failed')):
+            with self.subTest(expected_status=expected_status, response=response):
+                state = empty_state()
+                source = {**SOURCE, 'asset_budget': 1}
+                apply_observations(state, source, [legacy, cms], NOW)
+                before = deepcopy(state)
+                transport = ApiTransport({}, asset=response)
+                extras, errors, due, checked = _check_assets(state, source, [deepcopy(cms)], LATER, transport)
+                self.assertEqual((due, checked), (1, 1))
+                self.assertEqual([url for url, _ in transport.calls], [cms_url])
+                self.assertEqual(transport.calls[0][1]['headers'], {})
+                ident, row, old = extras[0]
+                self.assertEqual(ident, item_identity(source, legacy))
+                self.assertEqual(row['document_url'], legacy_url)
+                self.assertEqual(row['asset']['last_error'], 'HTTP 404')
+                self.assertEqual(row['asset']['migration_attempt']['status'], expected_status)
+                self.assertEqual(state, before)
+                apply_observations(state, source, [row], LATER, mark_healthy=False)
+                self.assertEqual(state['events'], before['events'])
+                second = ApiTransport({})
+                _, _, due, checked = _check_assets(state, source, [deepcopy(cms)], LATER, second)
+                self.assertEqual((due, checked), (1, 0))
+                self.assertEqual(second.calls, [])
+                validate_state(state)
+
+    def test_legacy_migration_without_unique_current_candidate_holds_backlog(self):
+        from regwatch.tcct_collector import _check_assets
+        legacy_url = 'https://www.tcct.or.th/assets/portals/1/files/retired.pdf'
+        legacy = {'url': legacy_url, 'document_url': legacy_url, 'title': 'Legacy',
+                  'asset': {'last_error': 'HTTP 404'}}
+        state = empty_state()
+        source = {**SOURCE, 'asset_budget': 1}
+        apply_observations(state, source, [legacy], NOW)
+        transport = ApiTransport({})
+        extras, errors, due, checked = _check_assets(state, source, [], LATER, transport)
+        self.assertEqual((due, checked), (1, 0))
+        self.assertEqual(extras, [])
+        self.assertEqual(transport.calls, [])
+
+    def test_integrated_migration_and_current_lane_share_budget(self):
+        from regwatch.tcct_collector import _check_assets
+        from regwatch.engine import item_identity
+        legacy_url = 'https://www.tcct.or.th/assets/portals/1/files/retired.pdf'
+        cms_url = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000001'
+        fresh_url = 'https://api.tcct.or.th/upload/00000000-0000-0000-0000-000000000002'
+        pdf = b'%PDF-1.4 synthetic migration'
+        expected = digest(pdf)
+        legacy = {'url': legacy_url, 'document_url': legacy_url, 'title': 'Legacy',
+                  'attachment_sha256': expected, 'asset': {'last_error': 'HTTP 404'}}
+        cms = {'url': cms_url, 'document_url': cms_url, 'title': 'CMS',
+               'tcct_record_id': str(UUID(int=1)), 'attachment_sha256': expected,
+               'source_metadata': {'downloads': [{'fileUrl': cms_url, 'isPublic': True}]},
+               'asset': {'last_check_at': LATER, 'last_error': None}}
+        fresh = {'url': fresh_url, 'document_url': fresh_url, 'title': 'Fresh',
+                 'tcct_record_id': str(UUID(int=2)),
+                 'source_metadata': {'downloads': [{'fileUrl': fresh_url, 'isPublic': True}]}}
+        state = empty_state()
+        source = {**SOURCE, 'asset_budget': 2}
+        apply_observations(state, source, [legacy, cms], NOW)
+        rows = [deepcopy(cms), deepcopy(fresh)]
+        transport = ApiTransport({}, asset=pdf)
+        extras, errors, due, checked = _check_assets(state, source, rows, LATER, transport)
+        self.assertEqual((due, checked), (2, 2))
+        self.assertEqual([url for url, _ in transport.calls], [fresh_url, cms_url])
+        ident, row, _ = extras[0]
+        self.assertEqual(ident, item_identity(source, legacy))
+        self.assertEqual(row['asset']['last_error'], 'HTTP 404')
+        self.assertEqual(row['asset']['migration_attempt']['status'], 'byte-match')
+        apply_observations(state, source, rows + [row], LATER, mark_healthy=False)
+        second = ApiTransport({}, asset=pdf)
+        _, _, due, checked = _check_assets(state, source, [deepcopy(cms), deepcopy(fresh)], LATER, second)
+        self.assertEqual((due, checked), (1, 0))
+        self.assertEqual(second.calls, [])
+        validate_state(state)
 
     def test_changed_primary_url_outside_budget_drops_old_asset_and_is_due_same_day(self):
         state = empty_state()

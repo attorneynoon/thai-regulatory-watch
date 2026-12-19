@@ -76,14 +76,21 @@ class Transport:
                     raise ValueError(f"Response exceeds byte budget (limit={max_bytes}; received_at_least={len(data)}; HTTP={r.status_code}; content_type={content_type})")
             return r.status_code, requests.structures.CaseInsensitiveDict(r.headers), bytes(data)
 
-    def _policy(self, url):
+    def _policy(self, url, restrict_redirects=False):
         p = urlsplit(url)
         origin = p.scheme + "://" + p.netloc
-        if origin not in self.robots:
+        key = (origin, 'attachment') if restrict_redirects else origin
+        if key not in self.robots:
             location = origin + "/robots.txt"
             policy = None
             try:
                 for _ in range(5):
+                    # Robots policy requests are not attachment requests. For
+                    # guarded lanes, do not follow policy redirects into content.
+                    if restrict_redirects:
+                        target = urlsplit(location)
+                        if target.path != '/robots.txt' or target.query or target.fragment:
+                            raise AccessBlocked('Attachment robots redirect outside policy path')
                     status, headers, body = self._raw(location, max_bytes=1_000_000)
                     if status in (301, 302, 303, 307, 308):
                         location = allowed_url(urljoin(location, headers.get("Location", "")), self.hosts)
@@ -114,12 +121,12 @@ class Transport:
                     delay = max(delay, rate.seconds / rate.requests)
                 if delay > 20:
                     raise AccessBlocked("Request rate exceeds supported budget")
-                self.robots[origin] = (policy, delay)
+                self.robots[key] = (policy, delay)
             except AccessBlocked as exc:
-                self.robots[origin] = exc
+                self.robots[key] = exc
             except Exception as exc:
-                self.robots[origin] = AccessBlocked("Robots unavailable: " + str(exc)[:200])
-        result = self.robots[origin]
+                self.robots[key] = AccessBlocked("Robots unavailable: " + str(exc)[:200])
+        result = self.robots[key]
         if isinstance(result, Exception):
             raise result
         policy, delay = result
@@ -127,7 +134,8 @@ class Transport:
             raise AccessBlocked("Disallowed by robots.txt")
         return delay
 
-    def fetch(self, url, headers=None, max_bytes=4_000_000, form=None, json_body=None):
+    def fetch(self, url, headers=None, max_bytes=4_000_000, form=None, json_body=None,
+              content_url_guard=None):
         if json_body is not None:
             from .tcct_api import validate_request
             validate_request(url, json_body)
@@ -135,7 +143,10 @@ class Transport:
                 raise ValueError('Form and JSON POST cannot be combined')
         for _ in range(5):
             url = allowed_url(url, self.hosts)
-            delay = self._policy(url)
+            if content_url_guard is not None and not content_url_guard(url):
+                raise AccessBlocked('Content URL not authorized for this attachment check')
+            delay = (self._policy(url, restrict_redirects=True)
+                     if content_url_guard is not None else self._policy(url))
             kwargs = {'form': form}
             if json_body is not None:
                 kwargs['json_body'] = json_body
