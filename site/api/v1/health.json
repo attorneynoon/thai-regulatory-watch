@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-18T20:38:39Z",
+  "generated_at": "2026-12-19T00:34:13Z",
   "records": [
+    {
+      "event_id": "health-8e491debee4923d3f17440472f66aab7",
+      "message": null,
+      "observed_at": "2026-12-19T00:34:13Z",
+      "official_url": "https://www.cifs.go.th/index.php?mod=news",
+      "previous_status": "failed",
+      "regulator_id": "cifs",
+      "source_id": "cifs-watch",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-726662522a045f7af6895ee1310a243d",
+      "message": null,
+      "observed_at": "2026-12-19T00:34:13Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-2556dfded7a551b0a91e4720ce684495",
       "message": "Access unavailable: HTTP 403",
