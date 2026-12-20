@@ -1,6 +1,46 @@
 {
-  "generated_at": "2026-12-19T21:24:29Z",
+  "generated_at": "2026-12-20T01:02:37Z",
   "records": [
+    {
+      "event_id": "health-c5f8108c9905e0668bd6ef5b3d0e5671",
+      "message": null,
+      "observed_at": "2026-12-20T01:02:37Z",
+      "official_url": "https://pr.tisi.go.th/category/เอกสารเผยแพร่/",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-05",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-bb265c2a771f7af4090471647e7fcd96",
+      "message": null,
+      "observed_at": "2026-12-20T01:02:37Z",
+      "official_url": "https://pr.tisi.go.th/category/ข่าวประชาสัมพันธ์/",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-04",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-83c6b6fdb4ed2b5212d0f9c88cc4cdd1",
+      "message": null,
+      "observed_at": "2026-12-20T01:02:37Z",
+      "official_url": "https://pr.tisi.go.th/feed/",
+      "previous_status": "blocked",
+      "regulator_id": "tisi",
+      "source_id": "tisi-listing-06",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-72af6c29fea5f3c5a636659ef0358a93",
+      "message": null,
+      "observed_at": "2026-12-20T01:02:37Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-c685cab35ac7a150966c6c19d4f6f395",
       "message": "Robots unavailable: HTTPSConnectionPool(host='pr.tisi.go.th', port=443): Read timed out. (read timeout=8)",
