@@ -1,6 +1,46 @@
 {
-  "generated_at": "2026-12-21T09:00:26Z",
+  "generated_at": "2026-12-21T19:03:47Z",
   "records": [
+    {
+      "event_id": "health-feb1b8b429427b67e3484191b836c5db",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='www.tcc.or.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-21T19:03:47Z",
+      "official_url": "https://www.tcc.or.th/feed/",
+      "previous_status": "healthy",
+      "regulator_id": "tcc",
+      "source_id": "tcc-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-a51bc77eaf2114d586fd1ff63225b3d6",
+      "message": null,
+      "observed_at": "2026-12-21T19:03:47Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "degraded",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-75ba5e3931d534393637aa2a862b3779",
+      "message": null,
+      "observed_at": "2026-12-21T19:03:47Z",
+      "official_url": "https://www.dsi.go.th/th",
+      "previous_status": "blocked",
+      "regulator_id": "dsi",
+      "source_id": "dsi-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-271b607a31283b33a0edb8c43395cbab",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-21T19:03:47Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-cec6a077ce55b366b4386d8aebcd980c",
       "message": "Attachment checks: Response exceeds byte budget (limit=15000000; received_at_least=15007744; HTTP=200; content_type=application/pdf)",
