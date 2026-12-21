@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-21T02:13:23Z",
+  "generated_at": "2026-12-21T09:00:26Z",
   "records": [
+    {
+      "event_id": "health-cec6a077ce55b366b4386d8aebcd980c",
+      "message": "Attachment checks: Response exceeds byte budget (limit=15000000; received_at_least=15007744; HTTP=200; content_type=application/pdf)",
+      "observed_at": "2026-12-21T09:00:26Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "healthy",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "degraded"
+    },
+    {
+      "event_id": "health-2be0c6ba7885c7542bf2e3f449d38a8e",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='www.dsi.go.th', port=443): Read timed out. (read timeout=20)",
+      "observed_at": "2026-12-21T09:00:26Z",
+      "official_url": "https://www.dsi.go.th/th",
+      "previous_status": "healthy",
+      "regulator_id": "dsi",
+      "source_id": "dsi-listing-01",
+      "status": "blocked"
+    },
     {
       "event_id": "health-e227e5c985bebc3e834e264883fa09ef",
       "message": null,
