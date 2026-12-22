@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-21T19:03:47Z",
+  "generated_at": "2026-12-22T01:29:58Z",
   "records": [
+    {
+      "event_id": "health-92ff047b248fefb0b040a811fcc6d18e",
+      "message": null,
+      "observed_at": "2026-12-22T01:29:58Z",
+      "official_url": "https://www.tcc.or.th/feed/",
+      "previous_status": "blocked",
+      "regulator_id": "tcc",
+      "source_id": "tcc-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-14dcc54663ba9fab14399b1d76fc3a78",
+      "message": null,
+      "observed_at": "2026-12-22T01:29:58Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-feb1b8b429427b67e3484191b836c5db",
       "message": "Robots unavailable: HTTPSConnectionPool(host='www.tcc.or.th', port=443): Read timed out. (read timeout=20)",
