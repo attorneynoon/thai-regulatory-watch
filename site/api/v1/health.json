@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-24T03:21:11Z",
+  "generated_at": "2026-12-24T11:34:20Z",
   "records": [
+    {
+      "event_id": "health-bb4af4e3be46ef95af7beb7558bb4594",
+      "message": null,
+      "observed_at": "2026-12-24T11:34:20Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "blocked",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-8479c3aec300d9521cbb8b4d74794c88",
+      "message": null,
+      "observed_at": "2026-12-24T11:34:20Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "blocked",
+      "regulator_id": "ocs-council-of-state-law-search",
+      "source_id": "ocs-council-of-state-law-search-discovery",
+      "status": "healthy"
+    },
     {
       "event_id": "health-e39bb9b9c6d353ae79cbc432859a71bf",
       "message": null,
