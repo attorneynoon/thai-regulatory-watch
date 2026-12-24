@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-24T11:34:20Z",
+  "generated_at": "2026-12-24T18:49:00Z",
   "records": [
+    {
+      "event_id": "health-81c33809f60d284397067b8c6875a957",
+      "message": "Suspicious empty/undersized parse; previous inventory retained",
+      "observed_at": "2026-12-24T18:49:00Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "healthy",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-6d86a405f951be0fa7f73ffd1c870886",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-24T18:49:00Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-510c1d3ffdd75da988a0ca2494312f1b",
+      "message": "Suspicious empty/undersized parse; previous inventory retained",
+      "observed_at": "2026-12-24T18:49:00Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "healthy",
+      "regulator_id": "ocs-council-of-state-law-search",
+      "source_id": "ocs-council-of-state-law-search-discovery",
+      "status": "failed"
+    },
     {
       "event_id": "health-bb4af4e3be46ef95af7beb7558bb4594",
       "message": null,
