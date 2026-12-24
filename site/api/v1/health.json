@@ -1,6 +1,46 @@
 {
-  "generated_at": "2026-12-24T18:49:00Z",
+  "generated_at": "2026-12-24T23:33:35Z",
   "records": [
+    {
+      "event_id": "health-b3aefae0fa3ce0a797a2cee98ae0964b",
+      "message": null,
+      "observed_at": "2026-12-24T23:33:35Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-a51c3b4d77d5e5300d098fdb065d817a",
+      "message": "Attachment checks: Document is not a PDF",
+      "observed_at": "2026-12-24T23:33:35Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "healthy",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "degraded"
+    },
+    {
+      "event_id": "health-76b134f1979cb9a2ff0ed9422f82deea",
+      "message": null,
+      "observed_at": "2026-12-24T23:33:35Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-1966f9e100d546328d7e5b8cb732b63d",
+      "message": null,
+      "observed_at": "2026-12-24T23:33:35Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "ocs-council-of-state-law-search",
+      "source_id": "ocs-council-of-state-law-search-discovery",
+      "status": "healthy"
+    },
     {
       "event_id": "health-81c33809f60d284397067b8c6875a957",
       "message": "Suspicious empty/undersized parse; previous inventory retained",
