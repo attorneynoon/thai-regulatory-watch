@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-25T06:10:52Z",
+  "generated_at": "2026-12-25T13:55:40Z",
   "records": [
+    {
+      "event_id": "health-bf20d114fda37eff3160670db8b9be35",
+      "message": null,
+      "observed_at": "2026-12-25T13:55:40Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-17d7444f6b0fa14ec7b3a0cfa0292947",
+      "message": null,
+      "observed_at": "2026-12-25T13:55:40Z",
+      "official_url": "https://www.tcct.or.th/category/giveaway-news",
+      "previous_status": "degraded",
+      "regulator_id": "tcct",
+      "source_id": "tcct-listing-03",
+      "status": "healthy"
+    },
     {
       "event_id": "health-bf9fbd90365d2f168fcdd5fccc8b25a7",
       "message": null,
