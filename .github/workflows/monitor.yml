@@ -78,7 +78,7 @@ jobs:
       - run: python -m regwatch health
   deploy:
     if: vars.ENABLE_PAGES == 'true'
-    needs: collect
+    needs: [collect, health]
     runs-on: ubuntu-latest
     permissions:
       pages: write
