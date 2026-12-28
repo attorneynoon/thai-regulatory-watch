@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-28T01:13:40Z",
+  "generated_at": "2026-12-28T08:15:23Z",
   "records": [
+    {
+      "event_id": "health-d783a634267c2785f68948422504b9a7",
+      "message": null,
+      "observed_at": "2026-12-28T08:15:23Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-d3a4c3390852250ddd1e727df70eac0c",
+      "message": null,
+      "observed_at": "2026-12-28T08:15:23Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "ocs-council-of-state-law-search",
+      "source_id": "ocs-council-of-state-law-search-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-c67d8b028880e875b1d9529ca88fbaef",
+      "message": "Attachment checks: Response exceeds byte budget (limit=15000000; received_at_least=15007744; HTTP=200; content_type=application/pdf)",
+      "observed_at": "2026-12-28T08:15:23Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "healthy",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "degraded"
+    },
     {
       "event_id": "health-31103b68431328001736db64193b888b",
       "message": null,
