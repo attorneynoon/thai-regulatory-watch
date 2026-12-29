@@ -11,14 +11,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(workflow['concurrency']['cancel-in-progress'],'false')
         self.assertEqual(workflow['permissions'],{'contents':'read'})
         jobs=workflow['jobs']
-        self.assertEqual(jobs['deploy']['needs'],'collect')
+        self.assertEqual(set(jobs['deploy']['needs']),{'collect','health'})
         self.assertEqual(jobs['health']['needs'],'collect')
         self.assertEqual(jobs['deploy']['permissions'],{'pages':'write','id-token':'write'})
         self.assertNotIn('pull_request',workflow['on'])
-        self.assertEqual(workflow['on']['workflow_dispatch']['inputs']['collection_scope']['default'],'all')
+        self.assertEqual(workflow['on']['workflow_dispatch']['inputs']['collection_scope']['default'],'offline')
         collection=next(s for s in jobs['collect']['steps'] if s.get('name')=='Collect public sources')
-        self.assertIn('--source pdpc-official-orders',collection['run'])
-        self.assertIn('else\n',collection['run'])
+        self.assertIn('collect --allow-source-errors',collection['run'])
+        self.assertIn('github.event_name == \'schedule\'',jobs['collect']['if'])
         for job in jobs.values():
             for step in job.get('steps',[]):
                 if 'uses' in step:
