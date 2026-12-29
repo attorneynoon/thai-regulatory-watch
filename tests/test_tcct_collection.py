@@ -215,6 +215,67 @@ class TcctCollectionTests(unittest.TestCase):
         self.assertEqual(status['tcct_migration_version'], SOURCE['tcct_migration_version'])
         self.assertEqual(state['events'][0]['event_type'], 'BASELINE')
 
+    def test_budget_reserves_current_and_retained_check_without_clearing_old_errors(self):
+        state = empty_state()
+        old_time = '2026-11-10T00:00:00Z'
+        legacy_urls = ['https://www.tcct.or.th/legacy1.pdf',
+                       'https://www.tcct.or.th/legacy2.pdf']
+        apply_observations(state, SOURCE, [
+            {'url': url, 'document_url': url, 'title': 'Retained legacy',
+             'attachment_sha256': digest(b'%PDF-1.4 historical'),
+             'asset': {'last_attempt_at': old_time, 'last_error': 'HTTP 404'}}
+            for url in legacy_urls], old_time)
+        source = {**SOURCE, 'asset_budget': 1}
+        status, first = self.collect(state, api_pages(1, files=True), source=source)
+        current_url = next(url for url, _ in first.calls if url != ENDPOINT)
+        self.assertNotIn(current_url, legacy_urls)
+        self.assertEqual(status['status'], 'degraded')
+        self.assertIn('retained unresolved=2', status['last_error'])
+        self.assertEqual(status['attachment_checks'], 1)
+        status, second = self.collect(state, api_pages(1, files=True),
+                                      source={**SOURCE, 'asset_budget': 2}, now=LATER)
+        checked = [url for url, _ in second.calls if url != ENDPOINT]
+        self.assertEqual(len(checked), 2)
+        self.assertIn(current_url, checked)
+        self.assertEqual(len(set(checked) & set(legacy_urls)), 1)
+        self.assertEqual(status['status'], 'degraded')
+        self.assertIn('retained unresolved=1', status['last_error'])
+        self.assertEqual(status['attachment_checks'], 2)
+        validate_state(state)
+
+    def test_unchecked_current_attachment_error_cannot_turn_health_green(self):
+        state = empty_state()
+        payloads = api_pages(1, files=True)
+        failed, _ = self.collect(state, payloads, source={**SOURCE, 'asset_budget': 1},
+                                 asset=ValueError('HTTP 404'))
+        self.assertEqual(failed['status'], 'degraded')
+        self.assertIn('current unresolved=1', failed['last_error'])
+        held, no_check = self.collect(state, payloads, now=LATER)
+        self.assertEqual(len(no_check.calls), 1)
+        self.assertEqual(held['status'], 'degraded')
+        self.assertIn('current unresolved=1', held['last_error'])
+        self.assertEqual(held['attachment_checks'], 0)
+        repaired, checked = self.collect(state, payloads,
+                                         source={**SOURCE, 'asset_budget': 1}, now=LATER)
+        self.assertEqual(len(checked.calls), 2)
+        self.assertEqual(repaired['status'], 'healthy')
+        self.assertIsNone(repaired['last_error'])
+        validate_state(state)
+
+    def test_changed_primary_locator_does_not_inherit_old_error(self):
+        state = empty_state()
+        payloads = api_pages(1, files=True)
+        self.collect(state, payloads, source={**SOURCE, 'asset_budget': 1},
+                     asset=ValueError('HTTP 404'))
+        payloads[1]['data']['contents'][0]['file_list'][0]['fileUrl'] = (
+            'https://api.tcct.or.th/upload/new-locator')
+        status, _ = self.collect(state, payloads, now=LATER)
+        observation = next(iter(status['observations'].values()))
+        self.assertEqual(observation['asset'], {})
+        self.assertIsNone(observation['attachment_sha256'])
+        self.assertEqual(status['attachment_backlog'], 1)
+        validate_state(state)
+
     def test_changed_primary_url_outside_budget_drops_old_asset_and_is_due_same_day(self):
         state = empty_state()
         payloads = api_pages(1, files=True)
