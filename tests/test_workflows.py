@@ -11,7 +11,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(workflow['concurrency']['cancel-in-progress'],'false')
         self.assertEqual(workflow['permissions'],{'contents':'read'})
         jobs=workflow['jobs']
-        self.assertEqual(jobs['deploy']['needs'],'collect')
+        self.assertEqual(set(jobs['deploy']['needs']),{'collect','health'})
         self.assertEqual(jobs['health']['needs'],'collect')
         self.assertEqual(jobs['deploy']['permissions'],{'pages':'write','id-token':'write'})
         self.assertNotIn('pull_request',workflow['on'])
