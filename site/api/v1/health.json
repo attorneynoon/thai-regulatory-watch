@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-29T02:28:18Z",
+  "generated_at": "2026-12-29T11:07:54Z",
   "records": [
+    {
+      "event_id": "health-5336898f5d6a6b2b297c2b6029ec298e",
+      "message": "Suspicious empty/undersized parse; previous inventory retained",
+      "observed_at": "2026-12-29T11:07:54Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "healthy",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-28d3148c7377bf3b3b7c10ecf47e3efa",
+      "message": "Suspicious empty/undersized parse; previous inventory retained",
+      "observed_at": "2026-12-29T11:07:54Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "healthy",
+      "regulator_id": "ocs-council-of-state-law-search",
+      "source_id": "ocs-council-of-state-law-search-discovery",
+      "status": "failed"
+    },
     {
       "event_id": "health-9f5ff08db0d563c002ea0b977be6ba4a",
       "message": null,
