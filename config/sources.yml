@@ -447,6 +447,37 @@ sources:
   exclude_title: จัดซื้อ|จัดจ้าง|ประกวดราคา|รับสมัคร|สมัครสอบ|ผู้ชนะการเสนอราคา
   fixture: tests/fixtures/repairs/enforcement-dip.json
   fixture_kind: representative-official-extract
+- id: dip-pr-category-review-01
+  regulator_id: dip
+  title: กรมทรัพย์สินทางปัญญา
+  url: https://www.ipthailand.go.th/news-category/dip-news/
+  topics:
+  - intellectual-property
+  jurisdiction: TH
+  language: th
+  document_type: publication
+  authority_class: official-publication
+  enabled: false
+  validation_status: pending
+  mode: html
+  allowed_hosts:
+  - www.ipthailand.go.th
+  max_pages: 1
+  max_items: 100
+  min_items: 1
+  asset_budget: 0
+  limitations:
+  - 'Review-only distinct official public-relations category; retained legacy dip-listing-01 root news API is not superseded or recovered.'
+  - '2026-12-29: one permitted native capture showed 12 unique entries. Separate scoped first-page listing only; no archive completeness, legacy ID equivalence, or scheduled collector access asserted.'
+  - 'No numeric WordPress document ID or modified timestamp inferred from slug or publication timestamp; no attachment crawling.'
+  content_selector: .post-list.cardlist
+  item_selector: .post-item
+  link_selector: .post-item .post-title a[href]
+  date_selector: time.entry-date.published[datetime]
+  include_url: '^https://www\.ipthailand\.go\.th/news/[^/?#]+/$'
+  exclude_title: จัดซื้อ|จัดจ้าง|ประกวดราคา|รับสมัคร|สมัครสอบ|ผู้ชนะการเสนอราคา
+  fixture: tests/fixtures/repairs/dip-new-pr-category-20261229.html
+  fixture_kind: representative-official-extract
 - id: diw-listing-01
   regulator_id: diw
   title: กรมโรงงานอุตสาหกรรม
