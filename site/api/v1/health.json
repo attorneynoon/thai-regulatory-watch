@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-12-30T07:58:39Z",
+  "generated_at": "2026-12-30T16:12:35Z",
   "records": [
+    {
+      "event_id": "health-6838b10888091f09b185109a6072ea99",
+      "message": null,
+      "observed_at": "2026-12-30T16:12:35Z",
+      "official_url": "https://www.tcct.or.th/category/verdict-mergers",
+      "previous_status": "degraded",
+      "regulator_id": "tcct",
+      "source_id": "tcct-merger",
+      "status": "healthy"
+    },
     {
       "event_id": "health-e5cb5b1a8ab5a139e53c27676f0a4798",
       "message": null,
