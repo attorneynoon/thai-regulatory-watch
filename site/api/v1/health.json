@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-12-30T00:44:47Z",
+  "generated_at": "2026-12-30T07:58:39Z",
   "records": [
+    {
+      "event_id": "health-e5cb5b1a8ab5a139e53c27676f0a4798",
+      "message": null,
+      "observed_at": "2026-12-30T07:58:39Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "healthy"
+    },
     {
       "event_id": "health-f2db6f96623d8769be5b2b3f3b499f29",
       "message": null,
