@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-30T16:12:35Z",
+  "generated_at": "2026-12-30T22:10:55Z",
   "records": [
+    {
+      "event_id": "health-f9cbaf241d7289395cf36e4bad89184b",
+      "message": "Access unavailable: HTTP 403",
+      "observed_at": "2026-12-30T22:10:55Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "healthy",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-940d422e352d2916f4fce9e992ebf510",
+      "message": null,
+      "observed_at": "2026-12-30T22:10:55Z",
+      "official_url": "https://www.tcct.or.th/category/giveaway-news",
+      "previous_status": "degraded",
+      "regulator_id": "tcct",
+      "source_id": "tcct-listing-02",
+      "status": "healthy"
+    },
     {
       "event_id": "health-6838b10888091f09b185109a6072ea99",
       "message": null,
