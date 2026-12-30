@@ -1,6 +1,36 @@
 {
-  "generated_at": "2026-12-29T18:53:55Z",
+  "generated_at": "2026-12-30T00:44:47Z",
   "records": [
+    {
+      "event_id": "health-f2db6f96623d8769be5b2b3f3b499f29",
+      "message": null,
+      "observed_at": "2026-12-30T00:44:47Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-cd8a652ba705c14b0de9267e2432a3bb",
+      "message": "Suspicious empty/undersized parse; previous inventory retained",
+      "observed_at": "2026-12-30T00:44:47Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "healthy",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "failed"
+    },
+    {
+      "event_id": "health-24d530dba467caa7e175e1900ba5bf0a",
+      "message": "Attachment checks: HTTP 404",
+      "observed_at": "2026-12-30T00:44:47Z",
+      "official_url": "https://www.tcct.or.th/category/verdict",
+      "previous_status": "healthy",
+      "regulator_id": "tcct",
+      "source_id": "tcct-unfair",
+      "status": "degraded"
+    },
     {
       "event_id": "health-d8099ab8130958e5d00a361cce9551de",
       "message": null,
