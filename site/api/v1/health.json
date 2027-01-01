@@ -1,6 +1,36 @@
 {
-  "generated_at": "2027-01-01T17:32:52Z",
+  "generated_at": "2027-01-01T23:45:48Z",
   "records": [
+    {
+      "event_id": "health-68aeebe3f024515bb3da8af34358d272",
+      "message": null,
+      "observed_at": "2027-01-01T23:45:48Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-5c00b54fe639a886a3fdd5841229cadf",
+      "message": "Robots unavailable: HTTPSConnectionPool(host='einitiative.parliament.go.th', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='einitiative.parliament.go.th', port",
+      "observed_at": "2027-01-01T23:45:48Z",
+      "official_url": "https://einitiative.parliament.go.th/draft-law-more?type=0",
+      "previous_status": "healthy",
+      "regulator_id": "parliament-einitiative",
+      "source_id": "parliament-einitiative-discovery",
+      "status": "blocked"
+    },
+    {
+      "event_id": "health-3e17cba7cedaff5f8beefc351539ca93",
+      "message": "Robots policy unresolved: HTTP 502",
+      "observed_at": "2027-01-01T23:45:48Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "healthy",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "blocked"
+    },
     {
       "event_id": "health-e090929042d925d0893968ecf5bf0fa0",
       "message": "Access unavailable: HTTP 403",
