@@ -1,6 +1,26 @@
 {
-  "generated_at": "2027-01-01T00:43:54Z",
+  "generated_at": "2027-01-01T08:28:03Z",
   "records": [
+    {
+      "event_id": "health-ae6aea26ac5d78ba9bce44fff115a7f7",
+      "message": null,
+      "observed_at": "2027-01-01T08:28:03Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "council-of-state",
+      "source_id": "council-of-state-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-8430ab005288ba3f0b3afdae31d0241e",
+      "message": "Attachment checks: Document is not a PDF",
+      "observed_at": "2027-01-01T08:28:03Z",
+      "official_url": "https://www.mol.go.th/อัตราค่าจ้างขั้นต่ำ",
+      "previous_status": "healthy",
+      "regulator_id": "wage-committee",
+      "source_id": "wage-committee-watch",
+      "status": "degraded"
+    },
     {
       "event_id": "health-713980ff145b8737c66cf2d5b939788f",
       "message": null,
