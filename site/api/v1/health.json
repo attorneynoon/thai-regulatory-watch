@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-31T18:50:56Z",
+  "generated_at": "2027-01-01T00:43:54Z",
   "records": [
+    {
+      "event_id": "health-713980ff145b8737c66cf2d5b939788f",
+      "message": null,
+      "observed_at": "2027-01-01T00:43:54Z",
+      "official_url": "https://www.ocs.go.th/indexs/block/8?mode=frontend&screen=auto",
+      "previous_status": "failed",
+      "regulator_id": "ocs-council-of-state-law-search",
+      "source_id": "ocs-council-of-state-law-search-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-2c8445557cf48438407ab5c5a5d1a2a5",
+      "message": null,
+      "observed_at": "2027-01-01T00:43:54Z",
+      "official_url": "https://www.dbd.go.th/api/frontend/content/category/1656067670544?page=1&limit=25&slug=1656067670544",
+      "previous_status": "blocked",
+      "regulator_id": "dbd",
+      "source_id": "dbd-listing-01",
+      "status": "healthy"
+    },
     {
       "event_id": "health-bcbfbbf066d3b7a30e5cb356bb1253c9",
       "message": "Suspicious empty/undersized parse; previous inventory retained",
