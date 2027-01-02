@@ -1,6 +1,26 @@
 {
-  "generated_at": "2027-01-01T23:45:48Z",
+  "generated_at": "2027-01-02T06:31:15Z",
   "records": [
+    {
+      "event_id": "health-fd596331e3a92903de17dfcc3ba5f800",
+      "message": null,
+      "observed_at": "2027-01-02T06:31:15Z",
+      "official_url": "https://www.parliament.go.th/section77/ajax/pagination.php?page=1&type=12",
+      "previous_status": "blocked",
+      "regulator_id": "house-section-77",
+      "source_id": "house-section-77-discovery",
+      "status": "healthy"
+    },
+    {
+      "event_id": "health-9c0cdc015666704a97c426197991f422",
+      "message": null,
+      "observed_at": "2027-01-02T06:31:15Z",
+      "official_url": "https://einitiative.parliament.go.th/draft-law-more?type=0",
+      "previous_status": "blocked",
+      "regulator_id": "parliament-einitiative",
+      "source_id": "parliament-einitiative-discovery",
+      "status": "healthy"
+    },
     {
       "event_id": "health-68aeebe3f024515bb3da8af34358d272",
       "message": null,
